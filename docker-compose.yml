@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  meea:
+    build: .
+    container_name: meea_dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      # Persist generated data and models across container restarts
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./reports:/app/reports
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+    restart: unless-stopped
+
+  # Optional one-shot service: run inside the container to generate data + models
+  generate:
+    build: .
+    container_name: meea_generate
+    command: ["python", "generate_examples.py"]
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    environment:
+      - PYTHONPATH=/app
+    profiles:
+      - generate
