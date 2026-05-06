@@ -1,3 +1,5 @@
+Maria Łubniewska, 268845
+
 # Model Explainability & Ethics Analyzer (MEEA)
 
 ## 1. Project Overview
